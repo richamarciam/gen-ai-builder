@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen AI Builder Program: Build Real Software and Gen AI Apps Using AI | Error Makes Clever</title>
+<meta name="description" content="An 8-week live program for beginners. Build a real AI-powered CRM with LangChain, RAG and AI agents. Start with ₹999 and try the first 2 days risk-free.">
+<meta property="og:title" content="Gen AI Builder Program | Error Makes Clever">
+<meta property="og:description" content="An 8-week live program for beginners. Build a real AI-powered CRM with LangChain, RAG and AI agents. Start with ₹999.">
+<meta name="theme-color" content="#022d2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="hv2">
+
+<!-- Scroll progress -->
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.8l7.5 3v5.6c0 4.8-3.2 8.3-7.5 9.8-4.3-1.5-7.5-5-7.5-9.8V5.8z"/><path d="M8.8 12l2.2 2.2 4.4-4.4"/></g></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4.5c3-1.5 5.5-1.5 5.5-1.5s0 2.5-1.5 5.5L13 14l-3-3z"/><path d="M10 11l-4 .5L3.5 14l4 1M13 14l-.5 4L10 20.5l-1-4M7.5 16.5C6 18 5.5 19.5 5.5 19.5s1.5-.5 3-2"/></g></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 4.5V8M9 13.5v1M15 13.5v1M2 13v3M22 13v3"/><circle cx="12" cy="3.5" r="1" fill="currentColor"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11M21.5 9v5"/></g></symbol>
+    <symbol id="i-switch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7.5h13l-3.5-3.5M20 16.5H7l3.5 3.5"/></g></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9h19M12 9v11.5M12 9S10.5 4 8 4.5 7 8.5 12 9zm0 0s1.5-5 4-4.5S17 8.5 12 9z"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9.5h3M15 13h3"/></g></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="5" rx="1"/><rect x="10.5" y="8" width="3" height="9" rx="1"/><rect x="15.5" y="4.5" width="3" height="12.5" rx="1"/></g></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ STICKY TOP: announcement + header ============ -->
+<a class="announce" id="top" href="#fee" data-checkout>
+    <span class="live-dot" aria-hidden="true"></span>
+    <span>Next batch starts <b data-bind="batchShort">17 December</b></span>
+    <span class="announce-sep" aria-hidden="true">·</span>
+    <span class="announce-cta">Apply now <svg class="ic"><use href="#i-arrow"/></svg></span>
+  </a>
+  <header class="header" id="header">
+    <div class="wrap header-in">
+      <a href="#top" class="logo" aria-label="Error Makes Clever, home">
+        <img src="assets/emc-logo.png" alt="Error Makes Clever" width="88" height="40">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How It Works</a>
+        <a href="#build">What You'll Build</a>
+        <a href="#sprints">Sprints</a>
+        <a href="#fee">Fee</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <a href="#fee" class="btn btn-dark btn-sm" data-checkout>Apply Now <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+    <div class="mnav" id="mnav">
+      <a href="#how">How It Works</a>
+      <a href="#build">What You'll Build</a>
+      <a href="#sprints">Sprints</a>
+      <a href="#fee">Fee</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQs</a>
+      <a href="#fee" class="btn btn-mint" data-checkout>Apply Now <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </header>
+
+<!-- Floating dock nav (appears on scroll) -->
+<nav class="dock" id="dock" aria-label="On this page">
+  <a href="#top" class="dock-up" aria-label="Back to the top"><svg class="ic"><use href="#i-arrow"/></svg></a>
+  <a href="#how">How It Works</a>
+  <a href="#build">What You'll Build</a>
+  <a href="#sprints">Sprints</a>
+  <a href="#fee">Fee</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#faq">FAQs</a>
+  <a href="#fee" class="btn btn-mint btn-xs" data-checkout><span>Apply Now</span> <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+</nav>
+
+<main>
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero cur-spark" id="hero">
+  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+  <div class="dots hero-dots" aria-hidden="true"></div>
+
+  <div class="wrap hero-in">
+    <p class="hero-kicker hero-rise" style="--d:.05s">Gen AI Builder Program: Build Real Software and Gen AI Apps <span class="mono-hl">Using AI</span><span class="caret"></span></p>
+
+    <h1 class="display hero-title">
+      <span data-words>Become a <span class="pill-hl">Gen AI Builder <i class="spark">✦</i></span></span>
+      <span data-words data-words-delay="0.35">Who Builds Software and AI Apps Using <span class="ai-grad">AI.</span></span>
+    </h1>
+
+    <p class="lead hero-rise" style="--d:.9s">An 8-week live program for beginners. Learn to plan, build, check and ship software with AI, and build Gen AI apps with LLMs, RAG and AI agents.</p>
+
+    <!-- Batch badge with live countdown -->
+    <div class="batch hero-pop" style="--d:1.05s">
+      <span class="batch-ic"><svg class="ic"><use href="#i-cal"/></svg></span>
+      <span class="batch-txt">
+        <small>Next batch starts</small>
+        <b data-bind="batchLabel">17 December 2026</b>
+      </span>
+      <span class="batch-count" aria-live="polite">
+        <span class="live-dot"></span>
+        <span id="countText">Starts in 3 days</span>
+      </span>
+      <span class="batch-timer" id="timer" aria-hidden="true">
+        <span><b id="cdD">03</b><small>days</small></span>
+        <span><b id="cdH">00</b><small>hrs</small></span>
+        <span><b id="cdM">00</b><small>min</small></span>
+        <span><b id="cdS">00</b><small>sec</small></span>
+      </span>
+    </div>
+
+    <div class="hero-ctas hero-rise" style="--d:1.2s">
+      <a href="#fee" class="btn btn-mint btn-lg" data-checkout><span>Apply Now</span> <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a href="#how" class="btn btn-ghost btn-lg">See How It Works <svg class="ic bob"><use href="#i-down"/></svg></a>
+    </div>
+    <p class="micro hero-rise" style="--d:1.3s"><svg class="ic"><use href="#i-shield"/></svg> Start with ₹999 and try the first 2 days. Not for you? Get it back.</p>
+
+    <ul class="chips hero-rise" style="--d:1.4s">
+      <li><span class="c-dot"></span>2 months</li>
+      <li><span class="c-dot"></span>Beginner-friendly</li>
+      <li><span class="c-dot"></span>LangChain, RAG &amp; AI agents</li>
+      <li><span class="c-dot"></span>Real client-style project</li>
+      <li><span class="c-dot c-dot-sun"></span>Claude Code included</li>
+    </ul>
+  </div>
+
+  <!-- Product mockup: the AI CRM they will ship -->
+  <div class="wrap">
+    <div class="mock-stage hero-reveal">
+      <div class="float-chip fc1"><svg class="ic"><use href="#i-check"/></svg> Deployed live</div>
+      <div class="float-chip fc2"><span class="live-dot"></span> Load-tested · 100 users</div>
+      <div class="float-chip fc3"><svg class="ic"><use href="#i-spark"/></svg> RAG answers with sources</div>
+
+      <div class="mock" role="img" aria-label="A preview of the AI-powered CRM you build in the program">
+        <div class="mock-bar">
+          <i></i><i></i><i></i>
+          <span class="mock-url"><svg class="ic"><use href="#i-shield"/></svg> your-crm.vercel.app/leads</span>
+          <span class="mock-live"><span class="live-dot"></span>Live</span>
+        </div>
+        <div class="mock-body">
+          <aside class="mock-side">
+            <div class="ms-logo"><span>AI</span> CRM</div>
+            <span class="ms-item">Dashboard</span>
+            <span class="ms-item on">Leads</span>
+            <span class="ms-item">Customers</span>
+            <span class="ms-item">Follow-ups</span>
+            <span class="ms-item">Ask AI</span>
+            <span class="ms-role">Role · Admin</span>
+          </aside>
+
+          <div class="mock-main">
+            <div class="mm-top">
+              <div>
+                <small>Pipeline this month</small>
+                <b class="mm-rev">₹4,82,000</b>
+              </div>
+              <div class="mm-bars" aria-hidden="true">
+                <i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:44%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:88%"></i><i style="--h:76%"></i>
+              </div>
+            </div>
+
+            <div class="mm-grid">
+              <!-- AI fills fields from a pasted email -->
+              <div class="mm-card mm-email">
+                <div class="mm-h"><svg class="ic"><use href="#i-spark"/></svg> Paste an email, AI fills the fields</div>
+                <div class="mm-paste" id="mPaste"></div>
+                <div class="mm-fields">
+                  <label>Name <span class="f" data-f="0"></span></label>
+                  <label>Company <span class="f" data-f="1"></span></label>
+                  <label>Need <span class="f" data-f="2"></span></label>
+                  <label>Stage <span class="f f-pill" data-f="3"></span></label>
+                </div>
+              </div>
+
+              <!-- RAG chatbot -->
+              <div class="mm-card mm-chat">
+                <div class="mm-h"><svg class="ic"><use href="#i-bot"/></svg> Ask your data</div>
+                <div class="bub me">Which leads went cold this week?</div>
+                <div class="bub ai"><span id="mAnswer"></span><span class="caret"></span></div>
+                <div class="src" id="mSrc"><span>leads.csv</span><span>notes / Acme</span></div>
+              </div>
+            </div>
+
+            <!-- Agent approval -->
+            <div class="mm-agent" id="mAgent">
+              <span class="ag-ic"><svg class="ic"><use href="#i-bot"/></svg></span>
+              <span class="ag-txt"><b>AI agent</b> wants to move <em>Priya · Acme Retail</em> to <em>Qualified</em> and draft a Gmail follow-up.</span>
+              <span class="ag-btns"><span class="ag-no">Reject</span><span class="ag-yes">Approve</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proof marquee -->
+  <div class="marquee-wrap fade-x hero-rise" style="--d:1.6s" aria-label="Error Makes Clever in numbers">
+    <div class="marquee" style="--dur:38s">
+      <div class="mq-set">
+        <span><b data-bind="proof.subscribers">1.2M+</b> YouTube subscribers</span><span class="mq-star">✦</span>
+        <span><b data-bind="proof.students">15,000+</b> students trained</span><span class="mq-star">✦</span>
+        <span><b data-bind="proof.projects">3,000+</b> projects built</span><span class="mq-star">✦</span>
+        <span><b>32</b> live classes</span><span class="mq-star">✦</span>
+        <span><b>26</b> AI tools</span><span class="mq-star">✦</span>
+        <span><b>1</b> live AI product, yours</span><span class="mq-star">✦</span>
+      </div>
+      <div class="mq-set" aria-hidden="true">
+        <span><b>1.2M+</b> YouTube subscribers</span><span class="mq-star">✦</span>
+        <span><b>15,000+</b> students trained</span><span class="mq-star">✦</span>
+        <span><b>3,000+</b> projects built</span><span class="mq-star">✦</span>
+        <span><b>32</b> live classes</span><span class="mq-star">✦</span>
+        <span><b>26</b> AI tools</span><span class="mq-star">✦</span>
+        <span><b>1</b> live AI product, yours</span><span class="mq-star">✦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. WORK LIKE A REAL TEAM ============ -->
+<section class="sec sec-tint" id="how">
+  <div class="dots dots-light" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <p class="eyebrow eb-dark"><span class="eb-dot"></span>How the 8 weeks feel</p>
+      <h2 class="h1" data-split><span class="mute">For 8 Weeks, You Work</span> Like a Real Software Team.</h2>
+      <p class="lead">No toy exercises. You build a complete product from scratch: a real business CRM, powered by AI.</p>
+    </div>
+
+    <div class="crm-explain" data-reveal style="--d:.1s">
+      <div class="ce-head">
+        <span class="ce-badge">?</span>
+        <div>
+          <h3 class="h3">What is a CRM?</h3>
+          <p>Think of it as a <b>smart notebook a business keeps for its customers.</b></p>
+        </div>
+      </div>
+      <ol class="ce-steps">
+        <li class="rise" style="--d:.15s"><span class="ce-ic"><svg class="ic"><use href="#i-user"/></svg></span><b>Saves every customer</b><p>Name, phone and what they want, all in one place.</p></li>
+        <li class="rise" style="--d:.28s"><span class="ce-ic"><svg class="ic"><use href="#i-bell"/></svg></span><b>Reminds the team</b><p>Who to call back today, so no customer is forgotten.</p></li>
+        <li class="rise" style="--d:.41s"><span class="ce-ic"><svg class="ic"><use href="#i-chart"/></svg></span><b>Shows the numbers</b><p>How many leads came in, and how many became sales.</p></li>
+      </ol>
+      <p class="ce-ai rise" style="--d:.55s"><span class="ce-ai-ic"><svg class="ic"><use href="#i-spark"/></svg></span><span><b>Yours will also have AI.</b> It reads an email and fills in the details, answers questions about your customers, and drafts the follow-ups.</span></p>
+      <p class="ce-why">Every business uses a CRM, so it's the perfect real product to learn on.</p>
+    </div>
+
+    <p class="kicker center" data-reveal>The 8 weeks at a glance</p>
+    <div class="phases" data-reveal>
+      <div class="ph-line" aria-hidden="true"><span class="grow-x"></span></div>
+      <article class="phase card-in" style="--d:.05s">
+        <span class="ph-num">01</span>
+        <p class="ph-wk">Weeks 1–3</p>
+        <h3 class="h3">Build the product.</h3>
+        <p>Plan it like a client project, then build the app, database, logins and permissions.</p>
+      </article>
+      <article class="phase card-in" style="--d:.2s">
+        <span class="ph-num">02</span>
+        <p class="ph-wk">Weeks 4–6</p>
+        <h3 class="h3">Make it intelligent.</h3>
+        <p>Add LLMs, LangChain, RAG and AI agents.</p>
+      </article>
+      <article class="phase card-in" style="--d:.35s">
+        <span class="ph-num">03</span>
+        <p class="ph-wk">Weeks 7–8</p>
+        <h3 class="h3">Make it production-ready.</h3>
+        <p>Test, evaluate, secure, load-test and deploy, then demo it.</p>
+      </article>
+    </div>
+
+    <div class="rhythm" data-reveal>
+      <p class="rh-label">Every 90-minute session</p>
+      <ol class="rh-steps">
+        <li class="pop" style="--d:.05s">Learn the concept</li>
+        <li class="pop" style="--d:.15s">Plan</li>
+        <li class="pop" style="--d:.25s">Build with AI</li>
+        <li class="pop" style="--d:.35s">Review and test</li>
+        <li class="pop" style="--d:.45s">Recap</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. WHAT YOU'LL BUILD ============ -->
+<section class="sec sec-white" id="build">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <p class="eyebrow"><span class="eb-dot"></span>What you'll build</p>
+      <h2 class="h1" data-split><span class="mute">An AI-Powered CRM. Built by You.</span> <span class="mark">Live on the Internet.</span></h2>
+      <p class="lead">By week 8, your CRM does what real business software does, plus what most apps can't yet.</p>
+    </div>
+
+    <div class="build-grid">
+      <article class="bcard" data-reveal style="--d:0s">
+        <div class="bc-top"><span class="bc-ic ic-blue"><svg class="ic"><use href="#i-db"/></svg></span><span class="bc-tag">Weeks 1–4</span></div>
+        <h3 class="h3">The business core</h3>
+        <ul class="ticks">
+          <li>Login and password reset</li>
+          <li>Customers and leads</li>
+          <li>Admin and employee roles</li>
+          <li>Dashboards and revenue charts</li>
+          <li>Light and dark themes</li>
+        </ul>
+      </article>
+      <article class="bcard bcard-feature" data-reveal style="--d:.12s">
+        <div class="bc-glow" aria-hidden="true"></div>
+        <div class="bc-top"><span class="bc-ic ic-mint"><svg class="ic"><use href="#i-spark"/></svg></span><span class="bc-tag">Weeks 4–6</span></div>
+        <h3 class="h3">The AI layer</h3>
+        <ul class="ticks">
+          <li>Paste an email, AI fills the fields</li>
+          <li>Customer and lead summaries</li>
+          <li>A chatbot that answers from your data, with sources</li>
+          <li>An AI agent that updates leads, with your approval</li>
+          <li>AI-drafted Gmail follow-ups</li>
+          <li>Voice input</li>
+        </ul>
+      </article>
+      <article class="bcard" data-reveal style="--d:.24s">
+        <div class="bc-top"><span class="bc-ic ic-sun"><svg class="ic"><use href="#i-rocket"/></svg></span><span class="bc-tag">Weeks 7–8</span></div>
+        <h3 class="h3">Production-ready</h3>
+        <ul class="ticks">
+          <li>AI evaluation report</li>
+          <li>Security checks against prompt injection and data leaks</li>
+          <li>Load-tested up to 100 users</li>
+          <li>Deployed live</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="punch center" data-reveal>It's the project you'll show in <span class="mark">every interview.</span></p>
+  </div>
+</section>
+
+<!-- ============ 4. WHAT YOU'LL LEARN ============ -->
+<section class="sec sec-mist" id="learn">
+  <div class="wrap">
+    <div class="sec-head split" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="eb-dot"></span>What you'll learn</p>
+        <h2 class="h1" data-split><span class="mute">Six Skill Tracks.</span> One Complete Gen AI Builder.</h2>
+      </div>
+    </div>
+
+    <div class="tracks">
+      <article class="track" data-reveal style="--d:0s"><span class="tr-n">01</span><h3 class="h3">Product Planning &amp; AI Architecture</h3><p>Turn a client brief into a plan, and design where AI fits in the app.</p><span class="tr-ic"><svg class="ic"><use href="#i-brief"/></svg></span></article>
+      <article class="track" data-reveal style="--d:.08s"><span class="tr-n">02</span><h3 class="h3">Full Stack Build With AI</h3><p>React, TypeScript, Node.js and Supabase, built with Claude Code.</p><span class="tr-ic"><svg class="ic"><use href="#i-code"/></svg></span></article>
+      <article class="track" data-reveal style="--d:.16s"><span class="tr-n">03</span><h3 class="h3">LLMs &amp; LangChain</h3><p>How LLMs work, prompting, structured output and LangChain chains.</p><span class="tr-ic"><svg class="ic"><use href="#i-spark"/></svg></span></article>
+      <article class="track" data-reveal style="--d:.24s"><span class="tr-n">04</span><h3 class="h3">RAG</h3><p>Embeddings, vector search with pgvector, and a chatbot that answers from your data, with citations.</p><span class="tr-ic"><svg class="ic"><use href="#i-db"/></svg></span></article>
+      <article class="track" data-reveal style="--d:.32s"><span class="tr-n">05</span><h3 class="h3">AI Agents &amp; Automation</h3><p>LangGraph agents that take action with human approval, plus Gmail and workflow automation.</p><span class="tr-ic"><svg class="ic"><use href="#i-bot"/></svg></span></article>
+      <article class="track" data-reveal style="--d:.40s"><span class="tr-n">06</span><h3 class="h3">AI Quality, Security &amp; Delivery</h3><p>Code review, testing, AI evaluation, AI security, load testing and deployment.</p><span class="tr-ic"><svg class="ic"><use href="#i-shield"/></svg></span></article>
+    </div>
+
+    <div class="cta-row center" data-reveal>
+      <a href="#fee" class="btn btn-mint" data-checkout><span>Apply Now</span> <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. AI TOOLKIT ============ -->
+<section class="sec sec-blue" id="toolkit">
+  <div class="dots dots-light" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <p class="eyebrow eb-dark"><span class="eb-dot"></span>Your AI toolkit</p>
+      <h2 class="h1"><span class="odo" data-odo="26">26</span> <span data-split-inline>Tools.</span> <span class="mute-d">One AI-Native Workflow.</span></h2>
+      <p class="lead">The tools real AI teams use, each with one clear job.</p>
+    </div>
+  </div>
+
+  <div class="tool-rows" data-reveal>
+    <div class="tool-row">
+      <p class="tr-label wrap">Build with AI</p>
+      <div class="marquee-wrap fade-x"><div class="marquee" style="--dur:42s" data-tools="build"></div></div>
+    </div>
+    <div class="tool-row">
+      <p class="tr-label wrap">The Gen AI stack</p>
+      <div class="marquee-wrap fade-x"><div class="marquee rev" style="--dur:50s" data-tools="genai"></div></div>
+    </div>
+    <div class="tool-row">
+      <p class="tr-label wrap">Engineering &amp; delivery</p>
+      <div class="marquee-wrap fade-x"><div class="marquee" style="--dur:56s" data-tools="eng"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. CLAUDE CODE INCLUDED ============ -->
+<section class="sec sec-claude" id="claude-code">
+  <div class="cc-glow" aria-hidden="true"></div>
+  <div class="wrap cc-grid">
+    <div class="cc-copy" data-reveal>
+      <p class="eyebrow eb-claude"><svg class="ic"><use href="#i-gift"/></svg>Included in your fee</p>
+      <h2 class="h1" data-split><span class="mute-d">Get 2 Months of Claude Code</span> With the Program.</h2>
+      <p class="lead">Build with one of the most capable AI coding agents, on us, for the full 8 weeks.</p>
+      <ul class="cc-points">
+        <li class="rise" style="--d:.1s"><span class="cc-ic"><svg class="ic"><use href="#i-rocket"/></svg></span><div><b>Build faster</b><p>Claude Code reads your project, writes features and fixes bugs from plain-English instructions.</p></div></li>
+        <li class="rise" style="--d:.22s"><span class="cc-ic"><svg class="ic"><use href="#i-eye"/></svg></span><div><b>Review smarter</b><p>Use it to review your code and explain every change.</p></div></li>
+        <li class="rise" style="--d:.34s"><span class="cc-ic"><svg class="ic"><use href="#i-gift"/></svg></span><div><b>No extra cost</b><p>Your subscription is covered for 2 months while you learn.</p></div></li>
+      </ul>
+      <a href="#fee" class="btn btn-dark" data-checkout><span>Apply Now</span> <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    </div>
+
+    <div class="term-wrap" data-reveal style="--d:.15s">
+      <div class="term focus">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/ai-crm · claude</span></div>
+        <div class="term-body" id="term" aria-label="Example Claude Code session">
+          <div class="t-line"><span class="t-p">›</span> <span class="t-type" data-text="Add a lead summary button that uses the LLM, and show the sources"></span></div>
+        </div>
+      </div>
+      <div class="cc-stamp" aria-hidden="true">
+        <b>2</b><span>months<br>included</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. EIGHT SPRINTS ============ -->
+<section class="sec sec-white" id="sprints">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <p class="eyebrow"><span class="eb-dot"></span>The 8-week plan</p>
+      <h2 class="h1" data-split><span class="mute">Eight Sprints.</span> Something Real Every Week.</h2>
+      <p class="lead">32 live classes: 4 a week, 1.5 hours each, 6 hours a week. Every week ends with a delivery.</p>
+    </div>
+
+    <div class="sched-stats" data-reveal>
+      <div><b class="odo" data-odo="32">32</b><span>live classes</span></div>
+      <div><b class="odo" data-odo="4">4</b><span>classes a week</span></div>
+      <div><b>1.5<small>h</small></b><span>per class</span></div>
+      <div><b class="odo" data-odo="6">6</b><span>hours a week</span></div>
+    </div>
+
+    <ol class="timeline" id="timeline">
+      <span class="tl-rail" aria-hidden="true"><span class="tl-fill" id="tlFill"></span></span>
+      <li class="sprint" data-reveal><span class="sp-wk">Week <b>1</b></span><div class="sp-card"><h3 class="h3">Product Planning &amp; AI Architecture</h3><p><span class="sp-lbl">You deliver</span>An approved scope, an architecture with the AI layer, and your AI dev setup</p></div></li>
+      <li class="sprint" data-reveal><span class="sp-wk">Week <b>2</b></span><div class="sp-card"><h3 class="h3">Application Foundation</h3><p><span class="sp-lbl">You deliver</span>Your app running, with core screens and an AI-ready database</p></div></li>
+      <li class="sprint" data-reveal><span class="sp-wk">Week <b>3</b></span><div class="sp-card"><h3 class="h3">Functional CRM</h3><p><span class="sp-lbl">You deliver</span>A working CRM with login, customers, leads and permissions</p></div></li>
+      <li class="sprint sp-ai" data-reveal><span class="sp-wk">Week <b>4</b></span><div class="sp-card"><h3 class="h3">Business Features &amp; LLM Foundations</h3><p><span class="sp-lbl">You deliver</span>Dashboards, plus your first LangChain AI features</p></div></li>
+      <li class="sprint sp-ai" data-reveal><span class="sp-wk">Week <b>5</b></span><div class="sp-card"><h3 class="h3">RAG</h3><p><span class="sp-lbl">You deliver</span>A chatbot that answers from your data and documents, with sources</p></div></li>
+      <li class="sprint sp-ai" data-reveal><span class="sp-wk">Week <b>6</b></span><div class="sp-card"><h3 class="h3">AI Agents &amp; Automation</h3><p><span class="sp-lbl">You deliver</span>An AI agent with approvals, voice, Gmail and automated follow-ups</p></div></li>
+      <li class="sprint" data-reveal><span class="sp-wk">Week <b>7</b></span><div class="sp-card"><h3 class="h3">Quality, AI Evaluation &amp; Security</h3><p><span class="sp-lbl">You deliver</span>Tested code, an AI evaluation report, verified security</p></div></li>
+      <li class="sprint sp-final" data-reveal><span class="sp-wk">Week <b>8</b></span><div class="sp-card"><h3 class="h3">Performance &amp; Delivery</h3><p><span class="sp-lbl">You deliver</span>Load-tested, deployed CRM, presented on demo day</p><span class="sp-demo"><svg class="ic"><use href="#i-play"/></svg> Demo day</span></div></li>
+    </ol>
+
+  </div>
+</section>
+
+<!-- ============ 8. DO & BECOME ============ -->
+<section class="sec sec-tint2" id="outcomes">
+  <div class="wrap become-grid">
+    <div data-reveal>
+      <p class="eyebrow"><span class="eb-dot"></span>After 8 weeks</p>
+      <h2 class="h1" data-split><span class="mute">Walk In a Beginner.</span> Walk Out a Gen AI Builder.</h2>
+      <p class="kicker">You'll be able to:</p>
+      <ul class="able">
+        <li class="rise" style="--d:.05s"><span class="able-ck"><svg class="ic"><use href="#i-check"/></svg></span>Plan a software product from a client brief</li>
+        <li class="rise" style="--d:.12s"><span class="able-ck"><svg class="ic"><use href="#i-check"/></svg></span>Build a full stack app with Claude Code, and understand every part</li>
+        <li class="rise" style="--d:.19s"><span class="able-ck"><svg class="ic"><use href="#i-check"/></svg></span>Explain how LLMs work and pick the right model for the job</li>
+        <li class="rise" style="--d:.26s"><span class="able-ck"><svg class="ic"><use href="#i-check"/></svg></span>Build RAG systems with LangChain and pgvector</li>
+        <li class="rise" style="--d:.33s"><span class="able-ck"><svg class="ic"><use href="#i-check"/></svg></span>Build AI agents with LangGraph that act safely, with human approval</li>
+        <li class="rise" style="--d:.40s"><span class="able-ck"><svg class="ic"><use href="#i-check"/></svg></span>Evaluate, secure, load-test and deploy AI apps</li>
+      </ul>
+    </div>
+
+    <div class="become" data-reveal style="--d:.15s">
+      <div class="bec-morph" aria-hidden="true">
+        <span class="bm-from">Beginner</span>
+        <span class="bm-arrow"><svg class="ic"><use href="#i-arrow"/></svg></span>
+        <span class="bm-to">Gen AI Builder</span>
+      </div>
+      <p class="bec-lbl">You'll become</p>
+      <p class="bec-big">A Gen AI Builder with proof.</p>
+      <ul class="bec-proof">
+        <li class="pop" style="--d:.2s"><span><svg class="ic"><use href="#i-rocket"/></svg></span>A live AI product</li>
+        <li class="pop" style="--d:.32s"><span><svg class="ic"><use href="#i-code"/></svg></span>A GitHub portfolio</li>
+        <li class="pop" style="--d:.44s"><span><svg class="ic"><use href="#i-shield"/></svg></span>An evaluation report to prove it</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ 9. WHO IT'S FOR ============ -->
+<section class="sec sec-mist" id="who">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <p class="eyebrow"><span class="eb-dot"></span>Who it's for</p>
+      <h2 class="h1" data-split><span class="mute">If You Want to Build With AI,</span> This Is Your Program.</h2>
+    </div>
+    <div class="who-grid">
+      <article class="who" data-reveal style="--d:0s"><span class="who-ic ic-blue"><svg class="ic"><use href="#i-grad"/></svg></span><h3 class="h3">Students &amp; freshers</h3><p>Learn the skills companies are hiring for now, and graduate with a real product.</p></article>
+      <article class="who" data-reveal style="--d:.12s"><span class="who-ic ic-mint"><svg class="ic"><use href="#i-switch"/></svg></span><h3 class="h3">Career switchers</h3><p>Move into tech with a clear, 2-month path built for beginners.</p></article>
+      <article class="who" data-reveal style="--d:.24s"><span class="who-ic ic-sun"><svg class="ic"><use href="#i-brief"/></svg></span><h3 class="h3">Professionals &amp; founders</h3><p>Learn to build the AI tools your work or business needs.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. PROOF ============ -->
+<section class="sec sec-white" id="proof">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <p class="eyebrow"><span class="eb-dot"></span>Why Error Makes Clever</p>
+      <h2 class="h1" data-split><span class="mute">Trusted by</span> 15,000+ Students.</h2>
+    </div>
+
+    <div class="why-card" data-reveal>
+      <p class="why-cap">Certifications and recognitions Error Makes Clever has earned for teaching developers.</p>
+      <div class="marquee-wrap why-awards" aria-label="Certifications and recognitions">
+        <div class="marquee" style="--dur:28s"><div class="aw-set"><img src="https://dev.errormakesclever.com/devops/images/awards/iso.png" alt="ISO 9001:2015 Certified Company" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/youtube.png" alt="YouTube Play Button" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/ted.png" alt="TED" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/aiesec.png" alt="AIESEC" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/social-eagle.png" alt="Social Eagle" loading="lazy"></div><div class="aw-set" aria-hidden="true"><img src="https://dev.errormakesclever.com/devops/images/awards/iso.png" alt="ISO 9001:2015 Certified Company" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/youtube.png" alt="YouTube Play Button" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/ted.png" alt="TED" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/aiesec.png" alt="AIESEC" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/social-eagle.png" alt="Social Eagle" loading="lazy"></div><div class="aw-set" aria-hidden="true"><img src="https://dev.errormakesclever.com/devops/images/awards/iso.png" alt="ISO 9001:2015 Certified Company" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/youtube.png" alt="YouTube Play Button" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/ted.png" alt="TED" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/aiesec.png" alt="AIESEC" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/social-eagle.png" alt="Social Eagle" loading="lazy"></div><div class="aw-set" aria-hidden="true"><img src="https://dev.errormakesclever.com/devops/images/awards/iso.png" alt="ISO 9001:2015 Certified Company" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/youtube.png" alt="YouTube Play Button" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/ted.png" alt="TED" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/aiesec.png" alt="AIESEC" loading="lazy"><img src="https://dev.errormakesclever.com/devops/images/awards/social-eagle.png" alt="Social Eagle" loading="lazy"></div></div>
+      </div>
+      <div class="why-stats">
+        <div><b><span class="odo" data-odo="1.2M">1.2M</span><i>+</i></b><span>YouTube subscribers</span></div>
+        <div><b><span class="odo" data-odo="15,000">15,000</span><i>+</i></b><span>students trained</span></div>
+        <div><b><span class="odo" data-odo="3,000">3,000</span><i>+</i></b><span>projects built by students</span></div>
+        <div><b><span class="odo" data-odo="4">4</span><i class="yr">years</i></b><span>of teaching developers</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ 11. PRICE & TRIAL ============ -->
+<section class="sec sec-blue" id="fee">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <p class="eyebrow"><span class="eb-dot"></span>Program fee</p>
+      <h2 class="h1" data-split><span class="mute">Batch Starts 17 December.</span> Start With ₹999. Pay the Rest After 2 Days.</h2>
+      <p class="lead">Total program fee <b><span data-bind="fullFee">₹42,999</span> + GST</b>. Pay ₹999 to start, and the remaining <span data-bind="balance">₹42,000</span> + GST only after the first 2 days.</p>
+    </div>
+
+    <div class="fee-grid">
+      <!-- Trial steps -->
+      <div class="trial" data-reveal>
+        <p class="kicker">How the trial works</p>
+        <ol class="t-steps">
+          <li class="rise" style="--d:.05s"><span class="ts-n">1</span><div><b>Pay ₹999</b><p>Book your seat and unlock the first 2 days of the program.</p></div></li>
+          <li class="rise" style="--d:.18s"><span class="ts-n">2</span><div><b>Attend 2 days live</b><p>Client requirements, project planning and your AI architecture.</p></div></li>
+          <li class="rise" style="--d:.31s"><span class="ts-n">3</span><div><b>Then decide</b><p><span class="ok">Love it?</span> Pay the remaining <span data-bind="balance">₹42,000</span> + GST and keep building. Your ₹999 is adjusted against the fee.</p><p><span class="nope">Not for you, or not seeing results?</span> We refund your ₹999, and you don't pay the <span data-bind="fullFee">₹42,999</span> + GST.</p></div></li>
+        </ol>
+      </div>
+
+      <!-- Price card -->
+      <div class="price" data-reveal style="--d:.12s">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="sealPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#sealPath">2-DAY MONEY-BACK PROMISE · 2-DAY MONEY-BACK PROMISE · </textPath></text></svg>
+          <span class="seal-c"><svg class="ic"><use href="#i-shield"/></svg></span>
+        </div>
+        <span class="pr-badge"><svg class="ic"><use href="#i-shield"/></svg> 2-Day Money-Back Promise</span>
+        <p class="pr-lbl">Total program fee</p>
+        <p class="pr-big"><span data-bind="fullFee">₹42,999</span> <small data-bind="feeTaxNote">+ GST</small></p>
+        <p class="pr-sub">The complete 8-week program, with everything listed below.</p>
+        <div class="pr-pay">
+          <p class="pr-pay-h">How you pay</p>
+          <div class="pp-step"><span class="pp-n">1</span><div><small>Today</small><b data-bind="trialPrice">₹999</b><p>Book your seat and attend the first 2 days.</p></div></div>
+          <div class="pp-step"><span class="pp-n">2</span><div><small>After Day 2</small><b><span data-bind="balance">₹42,000</span> <em data-bind="feeTaxNote">+ GST</em></b><p>Pay the remaining amount only if you continue.</p></div></div>
+        </div>
+        <p class="pr-inc-h">What's included</p>
+        <ul class="pr-inc">
+          <li>32 live sessions (48 hours)</li>
+          <li>2 months of Claude Code</li>
+          <li>A complete AI CRM project</li>
+          <li>26 tools</li>
+          <li>Demo day</li>
+          <li>Certificate on completion</li>
+          <li>Recordings of every live class</li>
+          <li>Doubt clearing with your mentor, live in class</li>
+        </ul>
+        <a href="#fee" class="btn btn-mint btn-lg btn-block shimmer" data-checkout><span>Apply Now</span> <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+        <p class="pr-form-note">Fill a short form. Our team will call you to book your seat.</p>
+        <p class="pr-note">Batch starts <span data-bind="batchShort">17 December</span> · Taught in Tamil and English</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIRING NETWORK ============ -->
+<section class="sec sec-white" id="hiring">
+  <div class="wrap">
+    <div class="sec-head split hire-head" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="eb-dot"></span>Where our students work</p>
+        <h2 class="h1" data-split>Hiring Network</h2>
+      </div>
+      <p class="lead">The company ecosystem powering our hiring pipeline.</p>
+    </div>
+  </div>
+  <div class="hire-rows" data-reveal>
+    <div class="marquee-wrap"><div class="marquee" style="--dur:55s" data-hire="0"></div></div>
+    <div class="marquee-wrap"><div class="marquee rev" style="--dur:60s" data-hire="1"></div></div>
+    <div class="marquee-wrap"><div class="marquee" style="--dur:50s" data-hire="2"></div></div>
+  </div>
+</section>
+
+<!-- ============ STUDENT REVIEWS ============ -->
+<section class="sec sec-mist" id="reviews">
+  <div class="dots dots-light" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <p class="eyebrow"><span class="eb-dot"></span>Student reviews</p>
+      <h2 class="h1" data-split>Reviews From Our Students.</h2>
+      <p class="lead">Honest reviews of the classes, projects and support.</p>
+    </div>
+    <div class="rv" id="rv" data-reveal aria-roledescription="carousel" aria-label="Student reviews">
+      <div class="rv-card">
+        <div class="rv-body">
+          <div class="rv-top"><span class="rv-count"><b id="rvN">01</b> / <span id="rvT">10</span></span><span class="rv-quote" aria-hidden="true">&ldquo;</span></div>
+          <div class="rv-stars" aria-label="5 out of 5 stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div>
+          <div class="rv-text" id="rvText" aria-live="polite"></div>
+          <button class="rv-more" id="rvMore" type="button">Read more</button>
+          <div class="rv-foot">
+            <div><b id="rvName"></b><small id="rvRole"></small></div>
+            <div class="rv-nav">
+              <button type="button" id="rvPrev" aria-label="Previous review"><svg class="ic"><use href="#i-left"/></svg></button>
+              <button type="button" id="rvNext" class="on" aria-label="Next review"><svg class="ic"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="rv-photo"><img id="rvImg" src="" alt=""></div>
+      </div>
+      <div class="rv-dots" id="rvDots"></div>
+    </div>
+    <div class="center rv-all" data-reveal>
+      <a class="btn btn-line btn-sm" href="https://www.errormakesclever.com/review" target="_blank" rel="noopener">Read all reviews <svg class="ic"><use href="#i-ext"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. FAQ ============ -->
+<section class="sec sec-mist" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side" data-reveal>
+      <p class="eyebrow"><span class="eb-dot"></span>FAQ</p>
+      <h2 class="h2" data-split><span class="mute">Questions,</span> answered.</h2>
+      <p class="lead">Still unsure? Call us on <a href="tel:+916380085196" class="u">+91 63800 85196</a> and we'll tell you honestly if this program fits.</p>
+    </div>
+    <div class="faqs" data-reveal style="--d:.1s">
+      <details><summary>Do I need to know coding?<span class="faq-ic"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="faq-a"><p>No. The program starts from the basics, and you build with Claude Code while learning what the code does.</p></div></details>
+      <details><summary>How does the ₹999 trial work?<span class="faq-ic"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="faq-a"><p>Pay ₹999 to unlock the first 2 days. If it's not right for you, we refund it and you owe nothing more. You pay the full fee only after Day 2, once you choose to continue.</p></div></details>
+      <details><summary>Is the ₹999 part of the fee?<span class="faq-ic"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="faq-a"><p>Yes. It's adjusted against the <span data-bind="fullFee">₹42,999</span> + GST fee.</p></div></details>
+      <details><summary>What is the Claude Code subscription?<span class="faq-ic"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="faq-a"><p>Claude Code is an AI coding agent. We cover your subscription for 2 months while you learn.</p></div></details>
+      <details><summary>Is it live?<span class="faq-ic"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="faq-a"><p>Yes. 4 live classes a week, 1.5 hours each, so 6 hours a week and 32 classes in all. Miss a class? You get the recording. Your mentor clears doubts live in class.</p></div></details>
+      <details><summary>Will I get a certificate?<span class="faq-ic"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="faq-a"><p>Yes. You receive a certificate when you complete the program.</p></div></details>
+      <details><summary>When does the next batch start?<span class="faq-ic"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="faq-a"><p>17 December. Click Apply Now and our team will call you to book your seat.</p></div></details>
+      <details><summary>How do I join?<span class="faq-ic"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="faq-a"><p>Click Apply Now and fill the short form. Our team will call you, answer your questions and help you book your seat with ₹999.</p></div></details>
+      <details><summary>Which language is it taught in?<span class="faq-ic"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="faq-a"><p>Tamil and English. Classes mix both, so you follow every concept comfortably.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. FINAL CTA ============ -->
+<section class="sec sec-mint final" id="final">
+  <div class="aurora aurora-d" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
+  <div class="dots dots-light" aria-hidden="true"></div>
+  <div class="wrap center" data-reveal>
+    <p class="eyebrow eb-dark"><span class="live-dot"></span>Batch starts <span data-bind="batchShort">17 December</span></p>
+    <h2 class="display" data-split><span class="mute-d">Batch Starts 17 December.</span> Your First AI Product Starts in 3 Days.</h2>
+    <p class="lead">Book with ₹999. If you're not happy after 2 days, get it back. The next batch starts 17 December.</p>
+    <a href="#fee" class="btn btn-dark btn-lg" data-checkout><span>Apply Now</span> <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <p class="final-count"><span class="live-dot"></span><span id="countText2">Starts in 3 days</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="ft-box">
+      <div class="ft-top">
+        <nav class="ft-col" aria-label="This page">
+          <p class="ft-h">Error Makes Clever</p>
+          <a href="#how">How It Works</a><a href="#build">What You'll Build</a><a href="#sprints">Sprints</a><a href="#fee">Fees</a><a href="#reviews">Reviews</a><a href="#faq">FAQs</a>
+        </nav>
+        <nav class="ft-col" aria-label="Offering">
+          <p class="ft-h">Offering</p>
+          <a href="https://dev.errormakesclever.com/aifullstack-bootcamp">AI Full Stack Bootcamp</a><a href="https://dev.errormakesclever.com/offline-fullstack-course">Offline Fullstack Bootcamp</a><a href="https://dev.errormakesclever.com/devops">DevOps Bootcamp</a>
+        </nav>
+        <div class="ft-cta">
+          <p class="ft-h">Talk to our team</p>
+          <p>Questions about the program, the fee or the batch? Fill the form and we'll call you.</p>
+          <a href="#fee" class="btn btn-mint btn-sm" data-checkout>Apply Now <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+          <a class="ft-phone" href="tel:+916380085196">+91 63800 85196</a>
+        </div>
+      </div>
+      <div class="ft-mid">
+        <a class="ft-mail" href="mailto:enquiry@errormakesclever.com">enquiry@errormakesclever.com</a>
+        <a class="ft-soc" href="https://www.youtube.com/@ErrorMakesClever" target="_blank" rel="noopener">YouTube<span class="sr"> (opens in a new tab)</span><svg class="ic"><use href="#i-ext"/></svg></a>
+        <a class="ft-soc" href="https://www.instagram.com/errormakesclever/" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new tab)</span><svg class="ic"><use href="#i-ext"/></svg></a>
+        <a class="ft-soc" href="https://www.linkedin.com/company/errormakesclever/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span><svg class="ic"><use href="#i-ext"/></svg></a>
+      </div>
+      <div class="ft-bot">
+        <span>© Copyright 2026, All Rights Reserved</span>
+        <span><a href="https://dev.errormakesclever.com/privacy-policy">Privacy Policy</a><a href="https://dev.errormakesclever.com/terms-of-use">Terms &amp; Conditions</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="ft-marq marquee-wrap" aria-hidden="true"><div class="marquee" style="--dur:30s"><span>Error Makes Clever <svg class="ic"><use href="#i-arrow"/></svg></span><span>Error Makes Clever <svg class="ic"><use href="#i-arrow"/></svg></span><span>Error Makes Clever <svg class="ic"><use href="#i-arrow"/></svg></span><span>Error Makes Clever <svg class="ic"><use href="#i-arrow"/></svg></span><span>Error Makes Clever <svg class="ic"><use href="#i-arrow"/></svg></span><span>Error Makes Clever <svg class="ic"><use href="#i-arrow"/></svg></span><span>Error Makes Clever <svg class="ic"><use href="#i-arrow"/></svg></span><span>Error Makes Clever <svg class="ic"><use href="#i-arrow"/></svg></span></div></div>
+</footer>
+
+<!-- ============ ENQUIRY FORM (every CTA opens this) ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card lead-card">
+    <button class="modal-x" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <aside class="lead-side">
+      <p class="ls-kick">Gen AI Builder Program by Error Makes Clever</p>
+      <h3 class="ls-title" id="mTitle">Talk to Our Team, <span>Book Your Seat</span></h3>
+      <p class="ls-sub">Fill in your details. We'll call you, answer your questions and help you get started.</p>
+      <ul class="ls-list">
+        <li><svg class="ic"><use href="#i-check"/></svg>8-week live program, Tamil and English</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Build a real AI-powered CRM</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Start with ₹999, 2-day money-back promise</li>
+      </ul>
+      <p class="ls-note">Submit the form and our team will contact you shortly.</p>
+    </aside>
+
+    <div class="lead-main">
+      <form class="lead-form" id="leadForm" novalidate>
+        <p class="lf-h">Your details</p>
+        <div class="lf-grid">
+          <label class="fld"><span>Name</span><input name="name" autocomplete="name" placeholder="Enter your name" required></label>
+          <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="Enter your email" required></label>
+          <label class="fld full"><span>Phone (or) WhatsApp number</span><span class="ph"><span class="ph-cc">+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" maxlength="11" required></span></label>
+          <label class="fld"><span>What do you do now?</span><select name="profession" required><option value="" selected disabled>Select one</option><option>Student</option><option>Fresher, looking for a job</option><option>Working in IT</option><option>Working in a non-IT role</option><option>Business owner or founder</option><option>Career break</option><option>Other</option></select></label>
+          <label class="fld"><span>Year of graduation</span><select name="gradYear" required><option value="" selected disabled>Select year</option><option>2027 or later</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021 or earlier</option></select></label>
+        </div>
+        <fieldset class="lf-chips"><legend>Did you check the program fee?</legend>
+          <label><input type="radio" name="checkedFee" value="Yes" required><span>Yes</span></label>
+          <label><input type="radio" name="checkedFee" value="I need more details"><span>I need more details</span></label>
+          <label><input type="radio" name="checkedFee" value="No"><span>No</span></label>
+        </fieldset>
+        <fieldset class="lf-chips"><legend>Are you ready to join?</legend>
+          <label><input type="radio" name="readyToJoin" value="Yes" required><span>Yes</span></label>
+          <label><input type="radio" name="readyToJoin" value="Maybe"><span>Maybe</span></label>
+          <label><input type="radio" name="readyToJoin" value="No"><span>No</span></label>
+        </fieldset>
+        <label class="fld full"><span>Why do you want to learn Gen AI? <em>(optional)</em></span><textarea name="why" rows="3" placeholder="Tell us a little about your goal"></textarea></label>
+        <p class="lf-err" id="lfErr" role="alert" hidden></p>
+        <button class="btn btn-mint btn-lg btn-block" type="submit" id="leadSubmit"><span>Submit</span> <span class="btn-box"><svg class="ic"><use href="#i-arrow"/></svg></span></button>
+        <p class="lf-safe"><svg class="ic"><use href="#i-lock"/></svg> Your details are safe with us.</p>
+      </form>
+
+      <div class="lead-done" id="leadDone" hidden>
+        <span class="ld-ic"><svg class="ic"><use href="#i-check"/></svg></span>
+        <h3 class="h2">Thank you, <span id="ldName">there</span>!</h3>
+        <p>Our team will call you shortly on <b id="ldPhone"></b> to answer your questions and help you book your seat.</p>
+        <p class="ld-sub">Can't wait? Call us on <a href="tel:+916380085196" class="u">+91 63800 85196</a></p>
+        <button class="btn btn-dark" type="button" data-close>Back to the page</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
